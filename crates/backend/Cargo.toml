@@ -1,0 +1,13 @@
+[package]
+name = "clumsy-backend"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+clumsy-core = { path = "../core" }
+
+[target.'cfg(windows)'.dependencies]
+windivert = { version = "0.7.0-beta.4", features = ["vendored"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"

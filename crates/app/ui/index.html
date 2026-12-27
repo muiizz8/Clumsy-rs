@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>clumsy-rs</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>clumsy-rs</h1>
+        <span id="status" class="badge">Stopped</span>
+      </header>
+
+      <p id="error" class="error" hidden></p>
+
+      <section class="card">
+        <label for="filter">Packet filter</label>
+        <div class="row">
+          <input id="filter" type="text" value="outbound and ip" spellcheck="false" />
+          <button id="start" class="primary">Start</button>
+          <button id="stop" disabled>Stop</button>
+        </div>
+        <div class="row preset-row">
+          <select id="preset-select"><option value="">(presets)</option></select>
+          <input id="preset-name" type="text" placeholder="Preset name" />
+          <button id="preset-save">Save</button>
+          <button id="preset-load">Load</button>
+          <button id="preset-delete">Delete</button>
+        </div>
+      </section>
+
+      <section id="modules" class="modules"></section>
+
+      <section class="card">
+        <h2>Statistics</h2>
+        <div class="stats">
+          <div><span>Received</span><strong id="stat-received">0</strong></div>
+          <div><span>Sent</span><strong id="stat-sent">0</strong></div>
+          <div><span>Dropped</span><strong id="stat-dropped">0</strong></div>
+          <div><span>Delayed</span><strong id="stat-delayed">0</strong></div>
+          <div><span>Send errors</span><strong id="stat-send-errors">0</strong></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

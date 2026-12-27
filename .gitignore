@@ -1,0 +1,6 @@
+/target
+/crates/app/src-tauri/target
+/crates/app/ui/node_modules
+/crates/app/ui/dist
+/crates/app/src-tauri/gen
+.DS_Store

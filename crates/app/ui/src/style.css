@@ -1,0 +1,151 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #e6e8eb;
+  background: #1c1f26;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+}
+
+main {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.card {
+  background: #262a33;
+  border: 1px solid #373c48;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.card > label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="number"] {
+  background: #1c1f26;
+  color: inherit;
+  border: 1px solid #454b59;
+  border-radius: 5px;
+  padding: 6px 8px;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 200px;
+  font-family: monospace;
+}
+
+input[type="number"] {
+  width: 76px;
+}
+
+button {
+  background: #3a404d;
+  color: inherit;
+  border: 1px solid #4b5262;
+  border-radius: 5px;
+  padding: 7px 16px;
+  cursor: pointer;
+}
+
+button.primary {
+  background: #2e6f8e;
+  border-color: #3d8fb5;
+}
+
+button:disabled,
+input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.module-header {
+  font-weight: 600;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.badge {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #3a404d;
+}
+
+.badge.running {
+  background: #256b45;
+}
+
+.error {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #5b2525;
+  border: 1px solid #8b3a3a;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  color: #a8afbc;
+}
+
+.stats strong {
+  font-size: 18px;
+  color: #e6e8eb;
+}
+
+.preset-row { margin-top: 10px; }
+.preset-row select, .preset-row input[type="text"] { min-width: 140px; }
