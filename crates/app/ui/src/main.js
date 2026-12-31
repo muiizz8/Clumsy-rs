@@ -103,13 +103,15 @@ function renderModules() {
       const input = document.createElement("input");
       if (field.checkbox) {
         input.type = "checkbox";
+        label.append(input, document.createTextNode(` ${field.label}`));
       } else {
         input.type = "number";
         input.min = field.min;
         input.max = field.max;
         input.step = field.step;
+        label.className = "field";
+        label.append(document.createTextNode(field.label), input);
       }
-      label.append(input, document.createTextNode(` ${field.label}`));
       row.append(label);
       controls[field.key] = input;
     }

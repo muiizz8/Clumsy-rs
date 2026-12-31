@@ -220,11 +220,11 @@ fn bind_and_configure(
     );
     send_to_kernel(fd, &config).map_err(|err| {
         BackendError::Open(format!(
-            "failed to bind NFQUEUE {queue_num} (requires root or CAP_NET_ADMIN): {err}"
+            "failed to configure NFQUEUE {queue_num}: {err}. Run as root (or with CAP_NET_ADMIN) and ensure nfnetlink_queue is loaded (modprobe nfnetlink_queue)."
         ))
     })?;
 
-    wait_for_ack(fd, ACK_TIMEOUT_MS)
+    wait_for_ack(fd, ACK_TIMEOUT_MS, queue_num)
 }
 
 fn send_to_kernel(fd: c_int, msg: &[u8]) -> Result<(), String> {
@@ -265,7 +265,7 @@ fn wait_readable(fd: c_int, timeout_ms: c_int) -> Result<bool, BackendError> {
     }
 }
 
-fn wait_for_ack(fd: c_int, timeout_ms: c_int) -> Result<Option<Vec<u8>>, BackendError> {
+fn wait_for_ack(fd: c_int, timeout_ms: c_int, queue_num: u16) -> Result<Option<Vec<u8>>, BackendError> {
     let deadline = Instant::now() + std::time::Duration::from_millis(timeout_ms as u64);
     loop {
         let remaining = deadline.saturating_duration_since(Instant::now());
@@ -295,7 +295,7 @@ fn wait_for_ack(fd: c_int, timeout_ms: c_int) -> Result<Option<Vec<u8>>, Backend
             Some(0) => return Ok(None),
             Some(errno) => {
                 return Err(BackendError::Open(format!(
-                    "cannot bind NFQUEUE (error {errno}): {}; requires root or CAP_NET_ADMIN and the nf_queue module",
+                    "cannot bind NFQUEUE {queue_num} (error {errno}: {}). Run as root (or with CAP_NET_ADMIN) and ensure nfnetlink_queue is loaded (modprobe nfnetlink_queue).",
                     std::io::Error::from_raw_os_error(-errno)
                 )));
             }
